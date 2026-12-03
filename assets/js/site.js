@@ -10,18 +10,14 @@
   var G = window.gsap, ST = window.ScrollTrigger;
   if (G && ST) G.registerPlugin(ST);
 
-  /* ------------------------------------------------------------ hero: folders slide up, photos drop in */
+  /* ------------------------------------------------------------ the folder stack slides up over the open box */
   function hero() {
-    if (!G || reduce) return;
-    var folders = $$('.stack .folder');
-    G.fromTo(folders, { y: function (i) { return 160 + i * 40; } }, { y: 0, duration: 1.15, ease: 'expo.out', stagger: .07, delay: .1, clearProps: 'transform' });
-    G.fromTo('.hero__title', { yPercent: 30, opacity: .25 }, { yPercent: 0, opacity: 1, duration: 1, ease: 'expo.out', delay: .05 });
-    G.fromTo('.hero__lead', { y: 16, opacity: .3 }, { y: 0, opacity: 1, duration: .9, ease: 'power3.out', delay: .3 });
-    G.fromTo('.front .pic', { y: 220, rotation: 0 }, { y: 0, rotation: function (i, el) { return parseFloat(getComputedStyle(el).getPropertyValue('--rot')) || 0; }, duration: 1.3, ease: 'expo.out', stagger: .09, delay: .45 });
-    // on scroll the photos lift out of the folder a little more, the folders sink
-    if (!phone) {
-      G.to('.front .pic', { y: function (i) { return -40 - i * 18; }, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top+=1 top', end: 'bottom top', scrub: .5 } });
-    }
+    if (!G || !ST || reduce) return;
+    G.fromTo('.stack .folder', { y: function (i) { return 90 + i * 34; } }, {
+      y: 0, ease: 'none', stagger: .03, immediateRender: false,
+      scrollTrigger: { trigger: '.stack', start: 'top bottom', end: 'top 35%', scrub: .6 }
+    });
+    G.fromTo('.front .pic', { y: 160 }, { y: 0, ease: 'none', stagger: .05, scrollTrigger: { trigger: '.stack', start: 'top 85%', end: 'top 20%', scrub: .6 } });
   }
 
   /* ------------------------------------------------------------ videos play only while on screen */
